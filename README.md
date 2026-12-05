@@ -77,7 +77,24 @@ Your credentials are only used to authenticate with iRobot services and are stor
 
 * iRobot Roomba models with cloud connectivity
 
-> Note: Feature availability may vary depending on your Roomba model.
+> Note: Feature availability may vary depending on your Roomba model and firmware.
+
+### Verified devices
+
+| Model | SKU / firmware | Confirmation |
+| --- | --- | --- |
+| Roomba 105 | See the Version 4.0.3 notes below | Phone-started automation, restart during a run, and Spot Clean through automatic return and docking. |
+| Roomba V400 (`Roomba_V400`) | SKU `G185240`; firmware `p25-405+9.3.7+I4.6.150` | Community-confirmed cloud login, controls, telemetry, and map camera by [@aBelm-byte](https://github.com/aBelm-byte) in [issue #7](https://github.com/a-mavrides/roomba_v4/issues/7). |
+
+The V400 report used an iRobot account with country **FR** and connected on the
+first attempt. Start / pause / stop / return-to-base, battery level, status
+message, mission phase, and the map camera were reported working, with about
+32 entities created and `commands_supported_yet: true`. A start → pause → dock
+sequence was tested, with the robot responding within two minutes.
+
+The contributor reported that local control is unavailable on that V400
+firmware; this integration's cloud connection worked. These findings apply to
+the model and firmware above; other combinations still need confirmation.
 
 ---
 
@@ -85,6 +102,7 @@ Your credentials are only used to authenticate with iRobot services and are stor
 
 * Ensure your Roomba is connected to the internet
 * Verify your iRobot account credentials
+* On the V400 configuration reported in [issue #7](https://github.com/a-mavrides/roomba_v4/issues/7), room cleaning may show only `room1` until a new map is made; the contributor described this as expected.
 * Check Home Assistant logs:
 
   ```
@@ -139,7 +157,9 @@ the target robot's `entry_id` to the mode's `service_data`.
 ## Current limitations
 
 Manual map/floor selection is not currently supported. Room selection uses the
-currently active map. J7+ map downloads remain unverified.
+currently active map. J7+ map downloads remain unverified. The V400 community
+report noted a single `room1` entry until a new map is made; see Troubleshooting
+above.
 
 ## Version 4.0.3
 
@@ -150,8 +170,9 @@ currently active map. J7+ map downloads remain unverified.
 - Expose telemetry freshness and validate room selections before sending commands.
 
 Verified on Roomba 105, including phone-started automation, restart during a run,
-and a Spot Clean cycle through automatic return and docking. Other robot models
-require confirmation. Back up Home Assistant before updating, then restart it
+and a Spot Clean cycle through automatic return and docking. See Verified devices
+above for the community-confirmed V400 model and firmware. Other model/firmware
+combinations require confirmation. Back up Home Assistant before updating, then restart it
 after replacing the integration files.
 
 ## 📄 License
