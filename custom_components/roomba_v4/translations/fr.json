@@ -57,8 +57,8 @@
       "map_url_known": {
         "name": "Téléchargement de la carte disponible",
         "state": {
-          "True": "Disponible",
-          "False": "Indisponible"
+          "true": "Disponible",
+          "false": "Indisponible"
         }
       },
       "rooms_count": {
@@ -70,37 +70,37 @@
       "available_routines": {
         "name": "Routines disponibles",
         "state": {
-          "Clean dirty rooms": "Nettoyer les pièces sales",
-          "Clean all rooms": "Nettoyer toutes les pièces",
-          "Spot Clean": "Nettoyage localisé",
-          "Clean dirty rooms, Clean all rooms": "Nettoyer les pièces sales, Nettoyer toutes les pièces",
-          "Clean dirty rooms, Spot Clean": "Nettoyer les pièces sales, Nettoyage localisé",
-          "Clean all rooms, Clean dirty rooms": "Nettoyer toutes les pièces, Nettoyer les pièces sales",
-          "Clean all rooms, Spot Clean": "Nettoyer toutes les pièces, Nettoyage localisé",
-          "Spot Clean, Clean dirty rooms": "Nettoyage localisé, Nettoyer les pièces sales",
-          "Spot Clean, Clean all rooms": "Nettoyage localisé, Nettoyer toutes les pièces",
-          "Clean dirty rooms, Clean all rooms, Spot Clean": "Nettoyer les pièces sales, Nettoyer toutes les pièces, Nettoyage localisé",
-          "Clean dirty rooms, Spot Clean, Clean all rooms": "Nettoyer les pièces sales, Nettoyage localisé, Nettoyer toutes les pièces",
-          "Clean all rooms, Clean dirty rooms, Spot Clean": "Nettoyer toutes les pièces, Nettoyer les pièces sales, Nettoyage localisé",
-          "Clean all rooms, Spot Clean, Clean dirty rooms": "Nettoyer toutes les pièces, Nettoyage localisé, Nettoyer les pièces sales",
-          "Spot Clean, Clean dirty rooms, Clean all rooms": "Nettoyage localisé, Nettoyer les pièces sales, Nettoyer toutes les pièces",
-          "Spot Clean, Clean all rooms, Clean dirty rooms": "Nettoyage localisé, Nettoyer toutes les pièces, Nettoyer les pièces sales"
+          "clean_dirty_rooms": "Nettoyer les pièces sales",
+          "clean_all_rooms": "Nettoyer toutes les pièces",
+          "spot_clean": "Nettoyage localisé",
+          "clean_dirty_rooms_clean_all_rooms": "Nettoyer les pièces sales, Nettoyer toutes les pièces",
+          "clean_dirty_rooms_spot_clean": "Nettoyer les pièces sales, Nettoyage localisé",
+          "clean_all_rooms_clean_dirty_rooms": "Nettoyer toutes les pièces, Nettoyer les pièces sales",
+          "clean_all_rooms_spot_clean": "Nettoyer toutes les pièces, Nettoyage localisé",
+          "spot_clean_clean_dirty_rooms": "Nettoyage localisé, Nettoyer les pièces sales",
+          "spot_clean_clean_all_rooms": "Nettoyage localisé, Nettoyer toutes les pièces",
+          "clean_dirty_rooms_clean_all_rooms_spot_clean": "Nettoyer les pièces sales, Nettoyer toutes les pièces, Nettoyage localisé",
+          "clean_dirty_rooms_spot_clean_clean_all_rooms": "Nettoyer les pièces sales, Nettoyage localisé, Nettoyer toutes les pièces",
+          "clean_all_rooms_clean_dirty_rooms_spot_clean": "Nettoyer toutes les pièces, Nettoyer les pièces sales, Nettoyage localisé",
+          "clean_all_rooms_spot_clean_clean_dirty_rooms": "Nettoyer toutes les pièces, Nettoyage localisé, Nettoyer les pièces sales",
+          "spot_clean_clean_dirty_rooms_clean_all_rooms": "Nettoyage localisé, Nettoyer les pièces sales, Nettoyer toutes les pièces",
+          "spot_clean_clean_all_rooms_clean_dirty_rooms": "Nettoyage localisé, Nettoyer toutes les pièces, Nettoyer les pièces sales"
         }
       },
       "status_message": {
         "name": "Message d’état",
         "state": {
-          "Roomba is cleaning": "Roomba effectue le nettoyage",
-          "Roomba is paused": "Roomba est en pause",
-          "Roomba is returning to the dock": "Roomba retourne à la station",
-          "Roomba is idle": "Roomba est au repos",
-          "Roomba is docked, but the bin is missing": "Roomba est à la station, bac absent",
-          "Roomba is ready to vacuum and mop": "Roomba est prêt à aspirer et à laver",
-          "Roomba is ready to vacuum, but not mop": "Roomba est prêt pour l’aspiration seule",
-          "Roomba is docked and charging": "Roomba est à la station et se recharge",
-          "Roomba status is updating": "Actualisation de l’état de Roomba",
-          "Roomba needs attention": "Roomba nécessite une intervention (voir l’erreur de la mission)",
-          "Roomba is not ready": "Roomba n’est pas prêt (voir le code mission_not_ready)"
+          "roomba_is_cleaning": "Roomba effectue le nettoyage",
+          "roomba_is_paused": "Roomba est en pause",
+          "roomba_is_returning_to_the_dock": "Roomba retourne à la station",
+          "roomba_is_idle": "Roomba est au repos",
+          "roomba_is_docked_but_the_bin_is_missing": "Roomba est à la station, bac absent",
+          "roomba_is_ready_to_vacuum_and_mop": "Roomba est prêt à aspirer et à laver",
+          "roomba_is_ready_to_vacuum_but_not_mop": "Roomba est prêt pour l’aspiration seule",
+          "roomba_is_docked_and_charging": "Roomba est à la station et se recharge",
+          "roomba_status_is_updating": "Actualisation de l’état de Roomba",
+          "roomba_needs_attention": "Roomba nécessite une intervention (voir l’erreur de la mission)",
+          "roomba_is_not_ready": "Roomba n’est pas prêt (voir le code mission_not_ready)"
         }
       },
       "battery": {
@@ -124,8 +124,8 @@
           "evac": "Vidage du bac",
           "dock": "Accostage",
           "dockend": "À la station",
-          "padWash": "Lavage des serpillières",
-          "padDry": "Séchage des serpillières",
+          "padwash": "Lavage des serpillières",
+          "paddry": "Séchage des serpillières",
           "none": "Aucune mission",
           "startup_shadow_refresh": "Actualisation de l’état",
           "hmmidmssn": "Retour à la station",
@@ -160,9 +160,9 @@
       "cleaning_mode": {
         "name": "Mode de nettoyage",
         "state": {
-          "Vacuum": "Aspiration seule",
-          "Mop": "Serpillière seule",
-          "Vacuum + Mop": "Aspiration et serpillière"
+          "vacuum": "Aspiration seule",
+          "mop": "Serpillière seule",
+          "vacuum_mop": "Aspiration et serpillière"
         }
       },
       "operating_mode": {
@@ -242,39 +242,39 @@
       "preferred_cleaning_mode": {
         "name": "Mode de nettoyage souhaité",
         "state": {
-          "Vacuum": "Aspiration seule",
-          "Mop": "Serpillière seule",
-          "Vacuum + Mop": "Aspiration et serpillière"
+          "vacuum": "Aspiration seule",
+          "mop": "Serpillière seule",
+          "vacuum_mop": "Aspiration et serpillière"
         }
       },
       "preferred_suction_level": {
         "name": "Puissance d’aspiration souhaitée",
         "state": {
-          "Level 1": "Niveau 1",
-          "Level 2": "Niveau 2",
-          "Level 3": "Niveau 3",
-          "Level 4": "Niveau 4",
-          "Level 5": "Niveau 5",
-          "Level 6": "Niveau 6",
-          "Level 7": "Niveau 7",
-          "Level 8": "Niveau 8",
-          "Level 9": "Niveau 9",
-          "Level 10": "Niveau 10"
+          "level_1": "Niveau 1",
+          "level_2": "Niveau 2",
+          "level_3": "Niveau 3",
+          "level_4": "Niveau 4",
+          "level_5": "Niveau 5",
+          "level_6": "Niveau 6",
+          "level_7": "Niveau 7",
+          "level_8": "Niveau 8",
+          "level_9": "Niveau 9",
+          "level_10": "Niveau 10"
         }
       },
       "preferred_water_level": {
         "name": "Débit d’eau souhaité",
         "state": {
-          "Level 1": "Niveau 1",
-          "Level 2": "Niveau 2",
-          "Level 3": "Niveau 3",
-          "Level 4": "Niveau 4",
-          "Level 5": "Niveau 5",
-          "Level 6": "Niveau 6",
-          "Level 7": "Niveau 7",
-          "Level 8": "Niveau 8",
-          "Level 9": "Niveau 9",
-          "Level 10": "Niveau 10"
+          "level_1": "Niveau 1",
+          "level_2": "Niveau 2",
+          "level_3": "Niveau 3",
+          "level_4": "Niveau 4",
+          "level_5": "Niveau 5",
+          "level_6": "Niveau 6",
+          "level_7": "Niveau 7",
+          "level_8": "Niveau 8",
+          "level_9": "Niveau 9",
+          "level_10": "Niveau 10"
         }
       }
     },
