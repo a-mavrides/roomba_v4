@@ -11,11 +11,12 @@ from urllib.parse import parse_qs, urlparse
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.storage import Store
+from homeassistant.helpers.translation import async_get_translations
 from homeassistant.helpers.service import async_call_from_config
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .cloud_api import CloudApiError, IRobotCloudApi
-from .const import ACTIVE_UPDATE_INTERVAL, DOCKED_UPDATE_INTERVAL, EVENT_TYPE, IDLE_UPDATE_INTERVAL, STORAGE_KEY_PREFIX, STORAGE_VERSION, UPDATE_INTERVAL
+from .const import DOMAIN, ACTIVE_UPDATE_INTERVAL, DOCKED_UPDATE_INTERVAL, EVENT_TYPE, IDLE_UPDATE_INTERVAL, STORAGE_KEY_PREFIX, STORAGE_VERSION, UPDATE_INTERVAL
 from .debug import get_debug_dir, get_legacy_debug_dir
 from .freshness import telemetry_freshness
 from .map_renderer import extract_map_render_metadata, extract_room_info_from_archive, room_names_from_info, render_archive_to_png_bytes
@@ -259,11 +260,25 @@ class RoombaV4Coordinator(DataUpdateCoordinator[dict]):
         if extra_data:
             payload.update(extra_data)
 
+        translations = await async_get_translations(
+            self.hass, self.hass.config.language, "entity", integrations={DOMAIN}
+        )
+        event_label = translations.get(
+            f"component.{DOMAIN}.entity.sensor.last_event.state.{event_type}"
+        )
+        notification_title = title
+        notification_message = message
+        if event_label:
+            notification_title = f"{self._robot_display_name()} - {event_label}"
+            notification_message = notification_title
+            if event_type == "mission_error" and extra_data:
+                notification_message += f" ({extra_data.get('mission_error')})"
+
         base = self.data or self._restored_data or {}
         event_state = dict(base.get("_event_state") or {})
         event_state["last_event_type"] = event_type
-        event_state["last_event_title"] = title
-        event_state["last_event_message"] = message
+        event_state["last_event_title"] = notification_title
+        event_state["last_event_message"] = notification_message
         event_state["last_event_time"] = now.isoformat()
         base["_event_state"] = event_state
         self._restored_data = dict(base)
@@ -277,8 +292,8 @@ class RoombaV4Coordinator(DataUpdateCoordinator[dict]):
                 "persistent_notification",
                 "create",
                 {
-                    "title": title,
-                    "message": message,
+                    "title": notification_title,
+                    "message": notification_message,
                     "notification_id": notification_id or f"roomba_v4_{self.robot_blid}_{event_type}",
                 },
                 blocking=True,

@@ -55,7 +55,11 @@
         "name": "Version de la carte active"
       },
       "map_url_known": {
-        "name": "Téléchargement de la carte disponible"
+        "name": "Téléchargement de la carte disponible",
+        "state": {
+          "true": "Disponible",
+          "false": "Indisponible"
+        }
       },
       "rooms_count": {
         "name": "Nombre de pièces"
@@ -64,31 +68,127 @@
         "name": "Nombre de routines"
       },
       "available_routines": {
-        "name": "Routines disponibles"
+        "name": "Routines disponibles",
+        "state": {
+          "clean_dirty_rooms": "Nettoyer les pièces sales",
+          "clean_all_rooms": "Nettoyer toutes les pièces",
+          "spot_clean": "Nettoyage localisé",
+          "clean_dirty_rooms_clean_all_rooms": "Nettoyer les pièces sales, Nettoyer toutes les pièces",
+          "clean_dirty_rooms_spot_clean": "Nettoyer les pièces sales, Nettoyage localisé",
+          "clean_all_rooms_clean_dirty_rooms": "Nettoyer toutes les pièces, Nettoyer les pièces sales",
+          "clean_all_rooms_spot_clean": "Nettoyer toutes les pièces, Nettoyage localisé",
+          "spot_clean_clean_dirty_rooms": "Nettoyage localisé, Nettoyer les pièces sales",
+          "spot_clean_clean_all_rooms": "Nettoyage localisé, Nettoyer toutes les pièces",
+          "clean_dirty_rooms_clean_all_rooms_spot_clean": "Nettoyer les pièces sales, Nettoyer toutes les pièces, Nettoyage localisé",
+          "clean_dirty_rooms_spot_clean_clean_all_rooms": "Nettoyer les pièces sales, Nettoyage localisé, Nettoyer toutes les pièces",
+          "clean_all_rooms_clean_dirty_rooms_spot_clean": "Nettoyer toutes les pièces, Nettoyer les pièces sales, Nettoyage localisé",
+          "clean_all_rooms_spot_clean_clean_dirty_rooms": "Nettoyer toutes les pièces, Nettoyage localisé, Nettoyer les pièces sales",
+          "spot_clean_clean_dirty_rooms_clean_all_rooms": "Nettoyage localisé, Nettoyer les pièces sales, Nettoyer toutes les pièces",
+          "spot_clean_clean_all_rooms_clean_dirty_rooms": "Nettoyage localisé, Nettoyer toutes les pièces, Nettoyer les pièces sales"
+        }
       },
       "status_message": {
-        "name": "Message d’état"
+        "name": "Message d’état",
+        "state": {
+          "roomba_is_cleaning": "Roomba effectue le nettoyage",
+          "roomba_is_paused": "Roomba est en pause",
+          "roomba_is_returning_to_the_dock": "Roomba retourne à la station",
+          "roomba_is_idle": "Roomba est au repos",
+          "roomba_is_docked_but_the_bin_is_missing": "Roomba est à la station, bac absent",
+          "roomba_is_ready_to_vacuum_and_mop": "Roomba est prêt à aspirer et à laver",
+          "roomba_is_ready_to_vacuum_but_not_mop": "Roomba est prêt pour l’aspiration seule",
+          "roomba_is_docked_and_charging": "Roomba est à la station et se recharge",
+          "roomba_status_is_updating": "Actualisation de l’état de Roomba",
+          "roomba_needs_attention": "Roomba nécessite une intervention (voir l’erreur de la mission)",
+          "roomba_is_not_ready": "Roomba n’est pas prêt (voir le code mission_not_ready)"
+        }
       },
       "battery": {
         "name": "Batterie"
       },
       "mission_phase": {
-        "name": "Phase de la mission"
+        "name": "Phase de la mission",
+        "state": {
+          "run": "Nettoyage",
+          "resume": "Reprise du nettoyage",
+          "new": "Démarrage",
+          "explore": "Cartographie",
+          "pause": "En pause",
+          "paused": "En pause",
+          "stop": "Arrêté",
+          "idle": "Au repos",
+          "ready": "Prêt",
+          "charge": "En charge",
+          "chargecompleted": "Charge terminée",
+          "recharge": "Recharge",
+          "evac": "Vidage du bac",
+          "dock": "Accostage",
+          "dockend": "À la station",
+          "padwash": "Lavage des serpillières",
+          "paddry": "Séchage des serpillières",
+          "none": "Aucune mission",
+          "startup_shadow_refresh": "Actualisation de l’état",
+          "hmmidmssn": "Retour à la station",
+          "return": "Retour à la station",
+          "returning": "Retour à la station",
+          "homing": "Retour à la station",
+          "dockroute": "Retour à la station",
+          "dockroutecomplete": "Retour à la station",
+          "hmusr": "Retour à la station",
+          "hmusrdock": "Retour à la station"
+        }
       },
       "mission_cycle": {
-        "name": "Cycle de la mission"
+        "name": "Cycle de la mission",
+        "state": {
+          "none": "Aucune mission",
+          "idle": "Au repos",
+          "clean": "Nettoyage",
+          "quick": "Nettoyage rapide",
+          "spot": "Nettoyage localisé",
+          "train": "Cartographie",
+          "mapping": "Cartographie",
+          "evac": "Vidage du bac"
+        }
       },
       "mission_error": {
-        "name": "Erreur de la mission"
+        "name": "Erreur de la mission",
+        "state": {
+          "0": "Aucune erreur"
+        }
       },
       "cleaning_mode": {
-        "name": "Mode de nettoyage"
+        "name": "Mode de nettoyage",
+        "state": {
+          "vacuum": "Aspiration seule",
+          "mop": "Serpillière seule",
+          "vacuum_mop": "Aspiration et serpillière"
+        }
       },
       "operating_mode": {
-        "name": "Mode de fonctionnement"
+        "name": "Mode de fonctionnement",
+        "state": {
+          "0": "Mode 0",
+          "1": "Serpillière seule",
+          "2": "Aspiration seule",
+          "3": "Aspiration et serpillière",
+          "4": "Mode 4",
+          "5": "Mode 5",
+          "6": "Aspiration et serpillière",
+          "7": "Mode 7",
+          "8": "Mode 8",
+          "9": "Mode 9",
+          "10": "Mode 10"
+        }
       },
       "last_event": {
-        "name": "Dernier événement"
+        "name": "Dernier événement",
+        "state": {
+          "cleaning_started": "Nettoyage démarré",
+          "cleaning_finished": "Nettoyage terminé",
+          "mission_error": "Erreur de la mission",
+          "docked": "Retour à la station"
+        }
       },
       "position_x": {
         "name": "Position X"
@@ -140,13 +240,42 @@
         "name": "Pièce"
       },
       "preferred_cleaning_mode": {
-        "name": "Mode de nettoyage souhaité"
+        "name": "Mode de nettoyage souhaité",
+        "state": {
+          "vacuum": "Aspiration seule",
+          "mop": "Serpillière seule",
+          "vacuum_mop": "Aspiration et serpillière"
+        }
       },
       "preferred_suction_level": {
-        "name": "Puissance d’aspiration souhaitée"
+        "name": "Puissance d’aspiration souhaitée",
+        "state": {
+          "level_1": "Niveau 1",
+          "level_2": "Niveau 2",
+          "level_3": "Niveau 3",
+          "level_4": "Niveau 4",
+          "level_5": "Niveau 5",
+          "level_6": "Niveau 6",
+          "level_7": "Niveau 7",
+          "level_8": "Niveau 8",
+          "level_9": "Niveau 9",
+          "level_10": "Niveau 10"
+        }
       },
       "preferred_water_level": {
-        "name": "Débit d’eau souhaité"
+        "name": "Débit d’eau souhaité",
+        "state": {
+          "level_1": "Niveau 1",
+          "level_2": "Niveau 2",
+          "level_3": "Niveau 3",
+          "level_4": "Niveau 4",
+          "level_5": "Niveau 5",
+          "level_6": "Niveau 6",
+          "level_7": "Niveau 7",
+          "level_8": "Niveau 8",
+          "level_9": "Niveau 9",
+          "level_10": "Niveau 10"
+        }
       }
     },
     "vacuum": {

@@ -7,6 +7,7 @@ from homeassistant.helpers.entity_platform import AddEntitiesCallback
 from . import RoombaV4ConfigEntry
 from .const import DOMAIN
 from .entity import RoombaV4Entity
+from .localization import state_key
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: RoombaV4ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
@@ -53,14 +54,16 @@ class PreferredCleaningModeSelect(_BasePreferenceSelect):
 
     @property
     def options(self) -> list[str]:
-        return self.coordinator.cleaning_mode_options()
+        return [state_key(option) for option in self.coordinator.cleaning_mode_options()]
 
     @property
     def current_option(self) -> str | None:
-        return self.coordinator.preferred_cleaning_mode()
+        option = self.coordinator.preferred_cleaning_mode()
+        return state_key(option) if option is not None else None
 
     async def async_select_option(self, option: str) -> None:
-        await self.coordinator.async_set_preferred_cleaning_mode(option)
+        raw_options = {state_key(raw): raw for raw in self.coordinator.cleaning_mode_options()}
+        await self.coordinator.async_set_preferred_cleaning_mode(raw_options.get(option, option))
 
 
 class PreferredSuctionLevelSelect(_BasePreferenceSelect):
@@ -70,14 +73,16 @@ class PreferredSuctionLevelSelect(_BasePreferenceSelect):
 
     @property
     def options(self) -> list[str]:
-        return self.coordinator.suction_level_options()
+        return [state_key(option) for option in self.coordinator.suction_level_options()]
 
     @property
     def current_option(self) -> str | None:
-        return self.coordinator.preferred_suction_level()
+        option = self.coordinator.preferred_suction_level()
+        return state_key(option) if option is not None else None
 
     async def async_select_option(self, option: str) -> None:
-        await self.coordinator.async_set_preferred_suction_level(option)
+        raw_options = {state_key(raw): raw for raw in self.coordinator.suction_level_options()}
+        await self.coordinator.async_set_preferred_suction_level(raw_options.get(option, option))
 
 
 class PreferredWaterLevelSelect(_BasePreferenceSelect):
@@ -87,12 +92,14 @@ class PreferredWaterLevelSelect(_BasePreferenceSelect):
 
     @property
     def options(self) -> list[str]:
-        return self.coordinator.water_level_options()
+        return [state_key(option) for option in self.coordinator.water_level_options()]
 
     @property
     def current_option(self) -> str | None:
-        return self.coordinator.preferred_water_level()
+        option = self.coordinator.preferred_water_level()
+        return state_key(option) if option is not None else None
 
     async def async_select_option(self, option: str) -> None:
-        await self.coordinator.async_set_preferred_water_level(option)
+        raw_options = {state_key(raw): raw for raw in self.coordinator.water_level_options()}
+        await self.coordinator.async_set_preferred_water_level(raw_options.get(option, option))
 
