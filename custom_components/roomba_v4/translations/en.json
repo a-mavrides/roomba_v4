@@ -163,6 +163,7 @@
   "services": {
     "refresh_map_from_archive": {
       "name": "Refresh map from archive",
+      "description": "Refresh the map from a local map archive.",
       "fields": {
         "archive_path": {
           "name": "Archive path"
@@ -177,6 +178,7 @@
     },
     "refresh_map_from_url": {
       "name": "Refresh map from URL",
+      "description": "Download and refresh the map from a URL.",
       "fields": {
         "url": {
           "name": "URL"

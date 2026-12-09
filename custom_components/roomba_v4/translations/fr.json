@@ -163,6 +163,7 @@
   "services": {
     "refresh_map_from_archive": {
       "name": "Actualiser la carte depuis une archive",
+      "description": "Actualiser la carte à partir d’une archive locale.",
       "fields": {
         "archive_path": {
           "name": "Chemin de l’archive"
@@ -177,6 +178,7 @@
     },
     "refresh_map_from_url": {
       "name": "Actualiser la carte depuis une URL",
+      "description": "Télécharger et actualiser la carte à partir d’une URL.",
       "fields": {
         "url": {
           "name": "URL"
