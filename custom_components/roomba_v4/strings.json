@@ -57,8 +57,8 @@
       "map_url_known": {
         "name": "Map Download Available",
         "state": {
-          "True": "Available",
-          "False": "Unavailable"
+          "true": "Available",
+          "false": "Unavailable"
         }
       },
       "rooms_count": {
@@ -70,37 +70,37 @@
       "available_routines": {
         "name": "Available Routines",
         "state": {
-          "Clean dirty rooms": "Clean dirty rooms",
-          "Clean all rooms": "Clean all rooms",
-          "Spot Clean": "Spot Clean",
-          "Clean dirty rooms, Clean all rooms": "Clean dirty rooms, Clean all rooms",
-          "Clean dirty rooms, Spot Clean": "Clean dirty rooms, Spot Clean",
-          "Clean all rooms, Clean dirty rooms": "Clean all rooms, Clean dirty rooms",
-          "Clean all rooms, Spot Clean": "Clean all rooms, Spot Clean",
-          "Spot Clean, Clean dirty rooms": "Spot Clean, Clean dirty rooms",
-          "Spot Clean, Clean all rooms": "Spot Clean, Clean all rooms",
-          "Clean dirty rooms, Clean all rooms, Spot Clean": "Clean dirty rooms, Clean all rooms, Spot Clean",
-          "Clean dirty rooms, Spot Clean, Clean all rooms": "Clean dirty rooms, Spot Clean, Clean all rooms",
-          "Clean all rooms, Clean dirty rooms, Spot Clean": "Clean all rooms, Clean dirty rooms, Spot Clean",
-          "Clean all rooms, Spot Clean, Clean dirty rooms": "Clean all rooms, Spot Clean, Clean dirty rooms",
-          "Spot Clean, Clean dirty rooms, Clean all rooms": "Spot Clean, Clean dirty rooms, Clean all rooms",
-          "Spot Clean, Clean all rooms, Clean dirty rooms": "Spot Clean, Clean all rooms, Clean dirty rooms"
+          "clean_dirty_rooms": "Clean dirty rooms",
+          "clean_all_rooms": "Clean all rooms",
+          "spot_clean": "Spot Clean",
+          "clean_dirty_rooms_clean_all_rooms": "Clean dirty rooms, Clean all rooms",
+          "clean_dirty_rooms_spot_clean": "Clean dirty rooms, Spot Clean",
+          "clean_all_rooms_clean_dirty_rooms": "Clean all rooms, Clean dirty rooms",
+          "clean_all_rooms_spot_clean": "Clean all rooms, Spot Clean",
+          "spot_clean_clean_dirty_rooms": "Spot Clean, Clean dirty rooms",
+          "spot_clean_clean_all_rooms": "Spot Clean, Clean all rooms",
+          "clean_dirty_rooms_clean_all_rooms_spot_clean": "Clean dirty rooms, Clean all rooms, Spot Clean",
+          "clean_dirty_rooms_spot_clean_clean_all_rooms": "Clean dirty rooms, Spot Clean, Clean all rooms",
+          "clean_all_rooms_clean_dirty_rooms_spot_clean": "Clean all rooms, Clean dirty rooms, Spot Clean",
+          "clean_all_rooms_spot_clean_clean_dirty_rooms": "Clean all rooms, Spot Clean, Clean dirty rooms",
+          "spot_clean_clean_dirty_rooms_clean_all_rooms": "Spot Clean, Clean dirty rooms, Clean all rooms",
+          "spot_clean_clean_all_rooms_clean_dirty_rooms": "Spot Clean, Clean all rooms, Clean dirty rooms"
         }
       },
       "status_message": {
         "name": "Status Message",
         "state": {
-          "Roomba is cleaning": "Roomba is cleaning",
-          "Roomba is paused": "Roomba is paused",
-          "Roomba is returning to the dock": "Roomba is returning to the dock",
-          "Roomba is idle": "Roomba is idle",
-          "Roomba is docked, but the bin is missing": "Roomba is docked, but the bin is missing",
-          "Roomba is ready to vacuum and mop": "Roomba is ready to vacuum and mop",
-          "Roomba is ready to vacuum, but not mop": "Roomba is ready to vacuum, but not mop",
-          "Roomba is docked and charging": "Roomba is docked and charging",
-          "Roomba status is updating": "Roomba status is updating",
-          "Roomba needs attention": "Roomba needs attention (see mission error)",
-          "Roomba is not ready": "Roomba is not ready (see mission_not_ready)"
+          "roomba_is_cleaning": "Roomba is cleaning",
+          "roomba_is_paused": "Roomba is paused",
+          "roomba_is_returning_to_the_dock": "Roomba is returning to the dock",
+          "roomba_is_idle": "Roomba is idle",
+          "roomba_is_docked_but_the_bin_is_missing": "Roomba is docked, but the bin is missing",
+          "roomba_is_ready_to_vacuum_and_mop": "Roomba is ready to vacuum and mop",
+          "roomba_is_ready_to_vacuum_but_not_mop": "Roomba is ready to vacuum, but not mop",
+          "roomba_is_docked_and_charging": "Roomba is docked and charging",
+          "roomba_status_is_updating": "Roomba status is updating",
+          "roomba_needs_attention": "Roomba needs attention (see mission error)",
+          "roomba_is_not_ready": "Roomba is not ready (see mission_not_ready)"
         }
       },
       "battery": {
@@ -124,8 +124,8 @@
           "evac": "Emptying the bin",
           "dock": "Docking",
           "dockend": "Docked",
-          "padWash": "Washing mop pads",
-          "padDry": "Drying mop pads",
+          "padwash": "Washing mop pads",
+          "paddry": "Drying mop pads",
           "none": "No mission",
           "startup_shadow_refresh": "Updating status",
           "hmmidmssn": "Returning to dock",
@@ -160,9 +160,9 @@
       "cleaning_mode": {
         "name": "Cleaning Mode",
         "state": {
-          "Vacuum": "Vacuum",
-          "Mop": "Mop",
-          "Vacuum + Mop": "Vacuum and mop"
+          "vacuum": "Vacuum",
+          "mop": "Mop",
+          "vacuum_mop": "Vacuum and mop"
         }
       },
       "operating_mode": {
@@ -242,39 +242,39 @@
       "preferred_cleaning_mode": {
         "name": "Preferred Cleaning Mode",
         "state": {
-          "Vacuum": "Vacuum",
-          "Mop": "Mop",
-          "Vacuum + Mop": "Vacuum and mop"
+          "vacuum": "Vacuum",
+          "mop": "Mop",
+          "vacuum_mop": "Vacuum and mop"
         }
       },
       "preferred_suction_level": {
         "name": "Preferred Suction Level",
         "state": {
-          "Level 1": "Level 1",
-          "Level 2": "Level 2",
-          "Level 3": "Level 3",
-          "Level 4": "Level 4",
-          "Level 5": "Level 5",
-          "Level 6": "Level 6",
-          "Level 7": "Level 7",
-          "Level 8": "Level 8",
-          "Level 9": "Level 9",
-          "Level 10": "Level 10"
+          "level_1": "Level 1",
+          "level_2": "Level 2",
+          "level_3": "Level 3",
+          "level_4": "Level 4",
+          "level_5": "Level 5",
+          "level_6": "Level 6",
+          "level_7": "Level 7",
+          "level_8": "Level 8",
+          "level_9": "Level 9",
+          "level_10": "Level 10"
         }
       },
       "preferred_water_level": {
         "name": "Preferred Water Level",
         "state": {
-          "Level 1": "Level 1",
-          "Level 2": "Level 2",
-          "Level 3": "Level 3",
-          "Level 4": "Level 4",
-          "Level 5": "Level 5",
-          "Level 6": "Level 6",
-          "Level 7": "Level 7",
-          "Level 8": "Level 8",
-          "Level 9": "Level 9",
-          "Level 10": "Level 10"
+          "level_1": "Level 1",
+          "level_2": "Level 2",
+          "level_3": "Level 3",
+          "level_4": "Level 4",
+          "level_5": "Level 5",
+          "level_6": "Level 6",
+          "level_7": "Level 7",
+          "level_8": "Level 8",
+          "level_9": "Level 9",
+          "level_10": "Level 10"
         }
       }
     },
