@@ -10,6 +10,7 @@ from . import RoombaV4ConfigEntry
 from .const import DOMAIN
 from .entity import RoombaV4Entity
 from .freshness import telemetry_freshness
+from .localization import state_key
 
 
 def _status_is_charging(status: dict | None) -> bool:
@@ -57,9 +58,9 @@ class _BaseSensor(RoombaV4Entity, SensorEntity):
 
 _TRANSLATED_STATES = {
     "cleaning_mode": [
-        "Vacuum",
-        "Mop",
-        "Vacuum + Mop"
+        "vacuum",
+        "mop",
+        "vacuum_mop"
     ],
     "mission_phase": [
         "run",
@@ -77,8 +78,8 @@ _TRANSLATED_STATES = {
         "evac",
         "dock",
         "dockend",
-        "padWash",
-        "padDry",
+        "padwash",
+        "paddry",
         "none",
         "startup_shadow_refresh",
         "hmmidmssn",
@@ -107,44 +108,51 @@ _TRANSLATED_STATES = {
         "docked"
     ],
     "status_message": [
-        "Roomba is cleaning",
-        "Roomba is paused",
-        "Roomba is returning to the dock",
-        "Roomba is idle",
-        "Roomba is docked, but the bin is missing",
-        "Roomba is ready to vacuum and mop",
-        "Roomba is ready to vacuum, but not mop",
-        "Roomba is docked and charging",
-        "Roomba status is updating",
-        "Roomba needs attention",
-        "Roomba is not ready"
+        "roomba_is_cleaning",
+        "roomba_is_paused",
+        "roomba_is_returning_to_the_dock",
+        "roomba_is_idle",
+        "roomba_is_docked_but_the_bin_is_missing",
+        "roomba_is_ready_to_vacuum_and_mop",
+        "roomba_is_ready_to_vacuum_but_not_mop",
+        "roomba_is_docked_and_charging",
+        "roomba_status_is_updating",
+        "roomba_needs_attention",
+        "roomba_is_not_ready"
     ],
     "available_routines": [
-        "Clean dirty rooms",
-        "Clean all rooms",
-        "Spot Clean",
-        "Clean dirty rooms, Clean all rooms",
-        "Clean dirty rooms, Spot Clean",
-        "Clean all rooms, Clean dirty rooms",
-        "Clean all rooms, Spot Clean",
-        "Spot Clean, Clean dirty rooms",
-        "Spot Clean, Clean all rooms",
-        "Clean dirty rooms, Clean all rooms, Spot Clean",
-        "Clean dirty rooms, Spot Clean, Clean all rooms",
-        "Clean all rooms, Clean dirty rooms, Spot Clean",
-        "Clean all rooms, Spot Clean, Clean dirty rooms",
-        "Spot Clean, Clean dirty rooms, Clean all rooms",
-        "Spot Clean, Clean all rooms, Clean dirty rooms"
+        "clean_dirty_rooms",
+        "clean_all_rooms",
+        "spot_clean",
+        "clean_dirty_rooms_clean_all_rooms",
+        "clean_dirty_rooms_spot_clean",
+        "clean_all_rooms_clean_dirty_rooms",
+        "clean_all_rooms_spot_clean",
+        "spot_clean_clean_dirty_rooms",
+        "spot_clean_clean_all_rooms",
+        "clean_dirty_rooms_clean_all_rooms_spot_clean",
+        "clean_dirty_rooms_spot_clean_clean_all_rooms",
+        "clean_all_rooms_clean_dirty_rooms_spot_clean",
+        "clean_all_rooms_spot_clean_clean_dirty_rooms",
+        "spot_clean_clean_dirty_rooms_clean_all_rooms",
+        "spot_clean_clean_all_rooms_clean_dirty_rooms"
     ],
     "map_url_known": [
-        "True",
-        "False"
+        "true",
+        "false"
     ],
     "operating_mode": [
+        "0",
         "1",
         "2",
         "3",
-        "6"
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
     ],
     "mission_error": [
         "0"
@@ -156,6 +164,14 @@ class _TranslatedStateSensor(_BaseSensor):
     """Expose display translations while retaining raw state values."""
 
     _attr_device_class = SensorDeviceClass.ENUM
+
+    @property
+    def native_value(self):
+        value = self._raw_value()
+        if value is None:
+            return None
+        key = state_key(str(value))
+        return key if key in _TRANSLATED_STATES[self._attr_translation_key] else str(value)
 
     @property
     def options(self) -> list[str]:
@@ -204,8 +220,7 @@ class MapUrlKnownSensor(_TranslatedStateSensor):
     _attr_translation_key = "map_url_known"
     def __init__(self, coordinator) -> None:
         super().__init__(coordinator, "map_url_known")
-    @property
-    def native_value(self):
+    def _raw_value(self):
         return str(bool((self.coordinator.data or {}).get("s3_map_url_known")))
 
 class RoomsCountSensor(_BaseSensor):
@@ -229,8 +244,7 @@ class AvailableRoutinesSensor(_TranslatedStateSensor):
     _attr_translation_key = "available_routines"
     def __init__(self, coordinator) -> None:
         super().__init__(coordinator, "available_routines")
-    @property
-    def native_value(self):
+    def _raw_value(self):
         routines = (self.coordinator.data or {}).get("routines") or []
         names = []
         if isinstance(routines, list):
@@ -257,8 +271,7 @@ class StatusMessageSensor(_TranslatedStatusSensor):
     def __init__(self, coordinator) -> None:
         super().__init__(coordinator, "status_message")
 
-    @property
-    def native_value(self):
+    def _raw_value(self):
         status = self._status()
         message = status.get("status_message")
         if status.get("mission_error") not in (None, 0, "0", "", False):
@@ -324,8 +337,7 @@ class MissionPhaseSensor(_TranslatedStatusSensor):
     _attr_translation_key = "mission_phase"
     def __init__(self, coordinator) -> None:
         super().__init__(coordinator, "mission_phase")
-    @property
-    def native_value(self):
+    def _raw_value(self):
         return self._status().get("mission_phase")
 
 
@@ -333,8 +345,7 @@ class MissionCycleSensor(_TranslatedStatusSensor):
     _attr_translation_key = "mission_cycle"
     def __init__(self, coordinator) -> None:
         super().__init__(coordinator, "mission_cycle")
-    @property
-    def native_value(self):
+    def _raw_value(self):
         return self._status().get("mission_cycle")
 
 
@@ -342,8 +353,7 @@ class MissionErrorSensor(_TranslatedStatusSensor):
     _attr_translation_key = "mission_error"
     def __init__(self, coordinator) -> None:
         super().__init__(coordinator, "mission_error")
-    @property
-    def native_value(self):
+    def _raw_value(self):
         value = self._status().get("mission_error")
         return str(value) if value is not None else None
 
@@ -356,8 +366,7 @@ class CleaningModeSensor(_TranslatedStatusSensor):
     _attr_translation_key = "cleaning_mode"
     def __init__(self, coordinator) -> None:
         super().__init__(coordinator, "cleaning_mode")
-    @property
-    def native_value(self):
+    def _raw_value(self):
         return self._status().get("cleaning_mode") or self.coordinator.derived_cleaning_mode()
     @property
     def extra_state_attributes(self):
@@ -373,8 +382,7 @@ class OperatingModeSensor(_TranslatedStatusSensor):
     _attr_translation_key = "operating_mode"
     def __init__(self, coordinator) -> None:
         super().__init__(coordinator, "operating_mode")
-    @property
-    def native_value(self):
+    def _raw_value(self):
         value = self._status().get("operating_mode")
         return str(value) if value is not None else None
     @property
@@ -392,8 +400,7 @@ class LastEventSensor(_TranslatedStateSensor):
     def __init__(self, coordinator) -> None:
         super().__init__(coordinator, "last_event")
 
-    @property
-    def native_value(self):
+    def _raw_value(self):
         event_state = ((self.coordinator.data or {}).get("_event_state") or {})
         return event_state.get("last_event_type")
 
