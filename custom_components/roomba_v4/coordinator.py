@@ -2127,26 +2127,49 @@ class RoombaV4Coordinator(DataUpdateCoordinator[dict]):
         return result
 
     def _build_clean_all_commanddef(self) -> dict[str, Any]:
-        robot_state = self.data.get("robot") if isinstance(self.data, dict) else None
-        p2map_id = (self.data.get("active_map_id") if isinstance(self.data, dict) else None) or ((robot_state or {}).get("p2map_id") if isinstance(robot_state, dict) else None)
-        pmapv_id = (self.data.get("active_map_version") if isinstance(self.data, dict) else None) or ((((robot_state or {}).get("user_p2mapv_id") or (robot_state or {}).get("pmapv_id")) if isinstance(robot_state, dict) else None))
+        data = self.data or self._restored_data or {}
+        robot_state = data.get("robot") if isinstance(data, dict) else None
+        p2map_id = (data.get("active_map_id") if isinstance(data, dict) else None) or ((robot_state or {}).get("p2map_id") if isinstance(robot_state, dict) else None)
+        pmapv_id = (data.get("active_map_version") if isinstance(data, dict) else None) or ((((robot_state or {}).get("user_p2mapv_id") or (robot_state or {}).get("pmapv_id")) if isinstance(robot_state, dict) else None))
+
+        regions: list[dict[str, Any]] = []
+        if p2map_id:
+            seen_ids: set[str] = set()
+            for item in self._extract_rooms_metadata(data.get("active_map") if isinstance(data, dict) else None):
+                rid = item.get("room_id")
+                if rid is None or str(rid) in seen_ids:
+                    continue
+                srid = str(rid)
+                seen_ids.add(srid)
+                meta = item.get("room_metadata") if isinstance(item.get("room_metadata"), dict) else {}
+                regions.append({
+                    "region_id": srid,
+                    "type": str(meta.get("region_type") or "rid"),
+                    "params": self._build_region_cleaning_params(srid),
+                })
+
         params = self._build_top_level_cleaning_params()
-        operating_mode = self._preferred_operating_mode_value()
-        if operating_mode is not None:
-            params["operatingMode"] = operating_mode
-        suction_level = self._normalize_suction_level_value(self.preferred_suction_level())
-        if suction_level is not None:
-            params["suctionLevel"] = suction_level
-        water_level = self._normalize_water_level_value(self.preferred_water_level())
-        if self.supports_mopping() and operating_mode in {1, 3, 6} and water_level is not None:
-            params["padWetness"] = {"padPlate": water_level}
-        params["routine_type"] = "CLEAN_ALL"
+        if not regions:
+            operating_mode = self._preferred_operating_mode_value()
+            if operating_mode is not None:
+                params["operatingMode"] = operating_mode
+            suction_level = self._normalize_suction_level_value(self.preferred_suction_level())
+            if suction_level is not None:
+                params["suctionLevel"] = suction_level
+            water_level = self._normalize_water_level_value(self.preferred_water_level())
+            if self.supports_mopping() and operating_mode in {1, 3, 6} and water_level is not None:
+                params["padWetness"] = {"padPlate": water_level}
+            params["routine_type"] = "CLEAN_ALL"
+
         commanddef: dict[str, Any] = {
             "robot_id": self.robot_blid,
             "command": "start",
             "params": params,
-            "_preferred_payload_variant": "commanddef_wrapped",
+            "_preferred_payload_variant": "robot_command_envelope",
         }
+        if regions:
+            commanddef["ordered"] = 1
+            commanddef["regions"] = regions
         if p2map_id:
             commanddef["p2map_id"] = p2map_id
         if pmapv_id:
