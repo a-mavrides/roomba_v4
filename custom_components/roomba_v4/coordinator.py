@@ -1154,6 +1154,15 @@ class RoombaV4Coordinator(DataUpdateCoordinator[dict]):
         if isinstance(self._restored_data.get("live_state"), dict):
             self.api._live_state = dict(self._restored_data.get("live_state") or {})
         self.room_info = list(self._restored_data.get("room_info") or [])
+        if self.room_info and any(not isinstance(item, dict) or not item.get("id_source") for item in self.room_info):
+            archive = Path(self.map_archive_path)
+            if archive.exists():
+                try:
+                    refreshed = await self.hass.async_add_executor_job(extract_room_info_from_archive, archive)
+                    if refreshed:
+                        self.room_info = refreshed
+                except Exception as err:
+                    _LOGGER.warning("roomba_v4: failed re-extracting room_info from cached archive: %s", err)
         self.rooms = room_names_from_info(self.room_info) or list(self._restored_data.get("rooms") or [])
         self.map_render_metadata = dict(self._restored_data.get("map_render_metadata") or {})
         self.selected_room = self._restored_data.get("selected_room")
@@ -1331,6 +1340,31 @@ class RoombaV4Coordinator(DataUpdateCoordinator[dict]):
         if not metadata_items:
             self.rooms = room_names_from_info(self.room_info)
             return
+
+        authoritative_ids: set[str] = set()
+        for room in self.room_info or []:
+            if isinstance(room, dict) and (
+                room.get("id_source") in {"properties", "geojson_feature_id"}
+                or room.get("feature_id") is not None
+            ):
+                rid = room.get("feature_id") or room.get("id")
+                if rid is not None:
+                    authoritative_ids.add(str(rid))
+        if not authoritative_ids and isinstance(clean_score, dict):
+            for score_entry in clean_score.get("clean_scores") or []:
+                if not isinstance(score_entry, dict):
+                    continue
+                for reg in score_entry.get("regions") or []:
+                    if isinstance(reg, dict) and reg.get("region_id") is not None:
+                        authoritative_ids.add(str(reg.get("region_id")))
+        if authoritative_ids:
+            filtered_items = [
+                item
+                for item in metadata_items
+                if item.get("room_id") is not None and str(item.get("room_id")) in authoritative_ids
+            ]
+            if filtered_items:
+                metadata_items = filtered_items
 
         by_id: dict[str, str] = {}
         numeric_pairs: list[tuple[int, str]] = []
@@ -1754,9 +1788,10 @@ class RoombaV4Coordinator(DataUpdateCoordinator[dict]):
         if not normalized_ids:
             raise CloudApiError("No room ids supplied")
 
-        robot_state = self.data.get("robot") if isinstance(self.data, dict) else None
-        p2map_id = (self.data.get("active_map_id") if isinstance(self.data, dict) else None) or ((robot_state or {}).get("p2map_id") if isinstance(robot_state, dict) else None)
-        pmapv_id = (self.data.get("active_map_version") if isinstance(self.data, dict) else None) or ((((robot_state or {}).get("user_p2mapv_id") or (robot_state or {}).get("pmapv_id")) if isinstance(robot_state, dict) else None))
+        data = self.data or self._restored_data or {}
+        robot_state = data.get("robot") if isinstance(data, dict) else None
+        p2map_id = (data.get("active_map_id") if isinstance(data, dict) else None) or ((robot_state or {}).get("p2map_id") if isinstance(robot_state, dict) else None)
+        pmapv_id = (data.get("active_map_version") if isinstance(data, dict) else None) or ((((robot_state or {}).get("user_p2mapv_id") or (robot_state or {}).get("pmapv_id")) if isinstance(robot_state, dict) else None))
 
         regions: list[dict[str, Any]] = []
         resolved: list[dict[str, Any]] = []
@@ -2076,9 +2111,10 @@ class RoombaV4Coordinator(DataUpdateCoordinator[dict]):
         if not region_candidates:
             raise CloudApiError(f"No region id candidates found for room {self.selected_room}")
 
-        robot_state = self.data.get("robot") if isinstance(self.data, dict) else None
-        p2map_id = (self.data.get("active_map_id") if isinstance(self.data, dict) else None) or ((robot_state or {}).get("p2map_id") if isinstance(robot_state, dict) else None)
-        pmapv_id = (self.data.get("active_map_version") if isinstance(self.data, dict) else None) or ((((robot_state or {}).get("user_p2mapv_id") or (robot_state or {}).get("pmapv_id")) if isinstance(robot_state, dict) else None))
+        data = self.data or self._restored_data or {}
+        robot_state = data.get("robot") if isinstance(data, dict) else None
+        p2map_id = (data.get("active_map_id") if isinstance(data, dict) else None) or ((robot_state or {}).get("p2map_id") if isinstance(robot_state, dict) else None)
+        pmapv_id = (data.get("active_map_version") if isinstance(data, dict) else None) or ((((robot_state or {}).get("user_p2mapv_id") or (robot_state or {}).get("pmapv_id")) if isinstance(robot_state, dict) else None))
         feature_ctx = self._room_feature_context(room, region_candidates)
         region_id = str(region_candidates[0])
         region_params = self._build_region_cleaning_params(region_id)
