@@ -25,28 +25,47 @@ def extract_room_info_from_archive(archive_path: str | Path) -> list[dict[str, A
         out: list[dict[str, Any]] = []
         for idx, feat in enumerate(rooms.get("features", []), start=1):
             props = feat.get("properties", {}) or {}
+            raw_feat_id = feat.get("id")
+            feat_id = (
+                str(raw_feat_id).strip()
+                if raw_feat_id is not None and str(raw_feat_id).strip() != ""
+                else None
+            )
+            prop_id = None
+            for key in ("id", "room_id", "region_id", "segment_id"):
+                val = props.get(key)
+                if val is not None and str(val).strip() != "":
+                    prop_id = str(val).strip()
+                    break
+
             label = (
                 props.get("name")
                 or props.get("title")
                 or props.get("label")
                 or props.get("id")
+                or feat_id
                 or f"Room {idx}"
             )
-            room_id = (
-                props.get("id")
-                or props.get("room_id")
-                or props.get("region_id")
-                or props.get("segment_id")
-                or str(idx)
-            )
-            out.append(
-                {
-                    "name": str(label),
-                    "id": str(room_id),
-                    "properties": props,
-                    "geometry_type": (feat.get("geometry") or {}).get("type"),
-                }
-            )
+            if prop_id is not None:
+                room_id = prop_id
+                id_source = "properties"
+            elif feat_id is not None:
+                room_id = feat_id
+                id_source = "geojson_feature_id"
+            else:
+                room_id = str(idx)
+                id_source = "synthetic"
+
+            entry: dict[str, Any] = {
+                "name": str(label),
+                "id": str(room_id),
+                "id_source": id_source,
+                "properties": props,
+                "geometry_type": (feat.get("geometry") or {}).get("type"),
+            }
+            if feat_id is not None:
+                entry["feature_id"] = feat_id
+            out.append(entry)
         return out
 
 
